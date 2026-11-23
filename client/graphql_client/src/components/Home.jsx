@@ -1,5 +1,7 @@
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
+import { useContext } from 'react';
+import { AuthConext } from '../context/authContext';
 
 const query = gql`
               {
@@ -21,6 +23,17 @@ const query = gql`
 
 const Home = () => {
     const { loading, data, error } = useQuery(query);
+
+    // access context
+    const {state, dispatch} = useContext(AuthConext)
+
+
+    const updateState = () => {
+        dispatch({
+            type : 'LOGGED_IN_USER',
+            payload : 'SUMIT BRIJMOHAN YADAV (ADMIN)'
+        })
+    }
 
 
     if (loading) {
@@ -48,6 +61,9 @@ const Home = () => {
                         ))}
                     </div>
                 </div>
+                <hr />
+                <h1 className='m-2'>{JSON.stringify(state.user)}</h1>
+                <button className='btn btn-primary mt-2' onClick={updateState}>Update Admin Data</button>
             </>
         )
     }

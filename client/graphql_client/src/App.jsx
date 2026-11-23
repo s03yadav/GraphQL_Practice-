@@ -3,6 +3,9 @@ import React from 'react'
 import Home from './components/home'
 import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
 import LazyQuery from './components/LazyQuery'
+import Navbar from './components/Navbar'
+import { Routes, Route} from 'react-router-dom'
+import Login from './components/LoginForm'
 
 const client = new ApolloClient({
   link: new HttpLink({
@@ -15,8 +18,10 @@ const App = () => {
   return (
     <>
       <ApolloProvider client={client}>
-        {/* <Home /> */}
-        < LazyQuery/>
+        <Routes>
+            <Route path='/' element={<> <Navbar /> <Home /></>} />
+            <Route path='/login' element={<> <Navbar /> <Login /></>} />
+        </Routes>
       </ApolloProvider>
     </>
   )
