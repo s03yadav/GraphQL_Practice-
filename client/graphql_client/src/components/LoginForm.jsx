@@ -26,13 +26,13 @@ const Login = () => {
                     <h1 className="text-primary mb-4 font-weight-bold">Login Form</h1>
                     <div className="form-group">
                         <label htmlFor="email">Email Address</label>
-                        <input type="email" placeholder='Enter Valid Email Address' name='email' disabled={loading} className="form-control" />
+                        <input type="email" placeholder='Enter Valid Email Address' name='email' disabled={loading} className="form-control" onChange={handleChangeForm} />
                     </div>
                     <div className="form-group">
                         <label htmlFor="password">Password</label>
-                        <input type="password" placeholder='Enter Your Password' name='password' className="form-control" />
+                        <input type="password" placeholder='Enter Your Password' name='password' className="form-control" onChange={handleChangeForm} />
                     </div>
-                    <button className="btn btn-primary font-weight-bold mt-3">Submit</button>
+                    <button className="btn btn-primary font-weight-bold mt-3" disabled={ !form.email || loading} >Submit</button>
                 </form>
             </div>
         </div>

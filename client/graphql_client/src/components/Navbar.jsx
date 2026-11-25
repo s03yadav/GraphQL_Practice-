@@ -21,7 +21,7 @@ const Navbar = () => {
                     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                         <div class="navbar-nav">
                             <Link class="nav-link active" aria-current="page" to="/login">Login</Link>
-                            <Link class="nav-link" href="#">Registeration</Link>
+                            <Link class="nav-link" to="/register">Registeration</Link>
                             {/* <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Disabled</a> */}
                         </div>
                     </div>

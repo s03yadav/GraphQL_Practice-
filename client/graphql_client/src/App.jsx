@@ -6,6 +6,8 @@ import LazyQuery from './components/LazyQuery'
 import Navbar from './components/Navbar'
 import { Routes, Route} from 'react-router-dom'
 import Login from './components/LoginForm'
+import Register from './components/Register'
+import CompleteRegisteration from './components/completeRegisteration'
 
 const client = new ApolloClient({
   link: new HttpLink({
@@ -21,6 +23,8 @@ const App = () => {
         <Routes>
             <Route path='/' element={<> <Navbar /> <Home /></>} />
             <Route path='/login' element={<> <Navbar /> <Login /></>} />
+            <Route path='/register' element={<> <Navbar /> <Register /></>} />
+            <Route path='/complete_registeration' element={<> <Navbar /> <CompleteRegisteration /></>} />
         </Routes>
       </ApolloProvider>
     </>
